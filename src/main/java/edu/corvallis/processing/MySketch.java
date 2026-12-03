@@ -25,8 +25,14 @@ public class MySketch extends ProcessingSketch {
             rect(x, 357, 30, 6);
         }
     }
-
+private int timer = 0;
     public void drawLight() {
+        timer++;
+        System.out.println(timer);
+        if(timer>100){
+            timer=0;
+            mousePressed();
+        }
         stroke(0);
         fill(60);
         rect(505, 210, 10, 90);       // pole
