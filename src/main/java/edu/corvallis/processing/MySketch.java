@@ -35,6 +35,11 @@ public class MySketch extends ProcessingSketch {
         // red
         if (state.equals("red")) { 
             fill(230, 40, 40); 
+            if (carspd>1) {
+                carspd*=.95f;
+            } else {
+                carspd=0; 
+            } 
         } else { 
             fill(90, 30, 30); 
         }
@@ -42,7 +47,12 @@ public class MySketch extends ProcessingSketch {
 
         // yellow
         if (state.equals("yellow")) { 
-            fill(250, 210, 40); 
+            fill(250, 210, 40);
+            if (carspd>1) {
+                carspd-=0.5f;
+            } else {
+                carspd=0; 
+            } 
         } else { 
             fill(90, 80, 20); 
         }
@@ -51,15 +61,21 @@ public class MySketch extends ProcessingSketch {
         // green
         if (state.equals("green")) { 
             fill(60, 200, 80); 
-            carspd+=1/60;
+            float onedividedbysixty = 1f/60f;
+            carspd+=onedividedbysixty*10+carspd/100000f;
         } else { 
             fill(25, 75, 35); 
         }
         ellipse(510, 175, 50, 50);
         carX+=carspd;
+        System.out.println(carspd);
+        carX+=250;
+        carX=carX%1000;
+        carX-=250;
     }
 
     public void drawCar(float x, float y) {
+        System.out.println(carX);
         stroke(0);
         fill(30, 90, 200);
         rect(x + 25, y - 25, 65, 30, 8);   // roof
